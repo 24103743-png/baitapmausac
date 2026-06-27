@@ -1,0 +1,97 @@
+/* --- Giao diện cơ bản & Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #e0e0e0; /* Màu nền xám nhạt như trong hình */
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+p, ul {
+    max-width: 800px;
+    margin: 0 auto 15px auto;
+    text-align: left;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+ul {
+    padding-left: 40px;
+}
+
+/* --- Cấu trúc khu vực hiển thị các ô màu --- */
+.color-container {
+    display: flex;
+    flex-wrap: wrap;        /* Cho phép các ô tự động xuống dòng */
+    justify-content: center;/* Căn giữa các ô màu */
+    gap: 20px;              /* Khoảng cách giữa các ô */
+    margin-top: 30px;
+}
+
+/* Mặc định trên màn hình điện thoại (dưới 772px): Các ô xếp dọc thành 1 cột */
+.color-card {
+    width: 90%; 
+    margin-bottom: 20px;
+}
+
+/* Định dạng chung cho các ô màu */
+.color-box {
+    width: 100%;
+    height: 200px; /* Chiều cao mặc định */
+    border: 3px solid blue; /* Viền xanh nước biển đậm xung quanh */
+    border-radius: 20px;    /* Bo góc tròn */
+}
+
+.color-card p {
+    text-align: center;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+/* --- Định nghĩa 9 màu sắc theo yêu cầu --- */
+.red    { background-color: red; }
+.orange { background-color: orange; }
+.yellow { background-color: yellow; }
+.green  { background-color: green; }
+.blue   { background-color: #3b82f6; }
+.indigo { background-color: #4338ca; }
+.violet { background-color: #8b5cf6; }
+.pink   { background-color: #ec4899; }
+.brown  { background-color: #78350f; }
+
+
+/* ===================================================
+   MEDIA QUERIES (Đúng chính xác theo yêu cầu bài tập)
+   =================================================== */
+
+/* Yêu cầu 1: Kích hoạt từ 772px trở lên -> Hiển thị dạng 2 cột (45% viewport width) */
+@media (min-width: 772px) {
+    .color-card {
+        width: 45vw; /* Chiều rộng bằng 45% của viewport width */
+    }
+    .color-box {
+        max-height: 30vh; /* Chiều cao tối đa bằng 30% viewport height */
+    }
+}
+
+/* Yêu cầu 2: Kích hoạt từ 998px trở lên -> Hiển thị dạng 3 cột (30% viewport width) */
+@media (min-width: 998px) {
+    .color-card {
+        width: 30vw; /* Chiều rộng bằng 30% của viewport width */
+    }
+}
